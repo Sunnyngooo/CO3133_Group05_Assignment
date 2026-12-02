@@ -67,3 +67,24 @@ This document records the use of AI assistance during Assignment 1. The activiti
 - **Student verification:** Directed content, layout and figure revisions. Codex cross-checked the handbook and committed `a1` records at `27ef182`, reconciled metrics and selected epochs, and compiled the LaTeX source. Final student verification remains the responsible member's task.
 - **Affected files/sections:** `assignment1/report/`; cover, Sections 1–3, references and AI disclosure.
 - **Responsible member:** Nguyễn Hữu Minh Khôi.
+
+## AI Usage Disclosure — Assignment 3
+
+### AI Tool Disclosure
+
+- **Tool:** OpenAI Codex.
+- **Used by:** Nguyễn Hữu Minh Khôi.
+- **Time / Development stage:** October–November 2026, during dataset preparation, implementation, training support, evaluation, analysis, and report and slide preparation.
+- **Task:** Multimodal experiment planning, code implementation and debugging, data inspection, interpretation of saved results, visualization, and LaTeX formatting.
+- **Prompt summary:** Requested an A3 workflow consistent with the earlier assignments, implementation of unimodal and fusion baselines, explanations of frozen encoders and cross-attention, test and inference commands, and report and slide revisions against the handbook.
+- **AI contribution:** Generated and revised Python modules, configurations, checks, figures, explanatory text, LaTeX sources and presentation layouts. Codex also assisted with the preliminary inspection of 120 image–headline pairs. This exploratory review supplies descriptive observations and does not establish semantic correctness for the entire dataset.
+- **Student editing and verification:** Directed implementation and layout revisions, reviewed reported outputs in the conversation, and ran the final test and inference commands locally. The group completed its final review of the submitted content.
+- **Assistant verification:** Checked selected checkpoint epochs, sample IDs, labels, saved predictions, calculated metrics, configuration and manifest records. Cross-checked reported scores against saved run artifacts, inspected representative original images, compiled the LaTeX report, and reviewed rendered report pages and slides.
+- **Affected files/sections:** A3 data preparation, models, training and evaluation scripts, metrics and visualization modules, configuration files, methodology and results, report sources, presentation slides, and the A3 assignment page.
+- **Sources used for verification:** Course handbook, N24News paper and source metadata, project Python code and configurations, prepared manifests, saved training histories, checkpoint records, validation and test predictions, and inference benchmark JSON files.
+
+- **Responsible member for final verification:** Nguyễn Hữu Minh Khôi.
+
+### AI Usage Responsibility
+
+The group retains responsibility for the implementation, experimental design, analysis, and submitted content. Reported quantitative results come from saved training and evaluation artifacts. AI-assisted explanations and qualitative interpretations require review alongside the code, data, and recorded outputs.

@@ -1,0 +1,113 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train_metrics": {
+        "accuracy": 0.6136679189807253,
+        "macro_f1": 0.5898047106887424,
+        "loss": 1.2998709611859987
+      },
+      "val_metrics": {
+        "accuracy": 0.6671022541653054,
+        "macro_f1": 0.6519627479651233,
+        "loss": 1.0787284124018282
+      }
+    },
+    {
+      "epoch": 2,
+      "train_metrics": {
+        "accuracy": 0.6951363933355112,
+        "macro_f1": 0.6787001040000201,
+        "loss": 1.0021398498201168
+      },
+      "val_metrics": {
+        "accuracy": 0.6906239790918001,
+        "macro_f1": 0.6727699713955081,
+        "loss": 1.0182035424591707
+      }
+    },
+    {
+      "epoch": 3,
+      "train_metrics": {
+        "accuracy": 0.7169634106501144,
+        "macro_f1": 0.7026096633726487,
+        "loss": 0.9227949523606436
+      },
+      "val_metrics": {
+        "accuracy": 0.6889905259719046,
+        "macro_f1": 0.6762864911421448,
+        "loss": 1.010151534912361
+      }
+    },
+    {
+      "epoch": 4,
+      "train_metrics": {
+        "accuracy": 0.7317461613851682,
+        "macro_f1": 0.7166059322874805,
+        "loss": 0.8641854524417704
+      },
+      "val_metrics": {
+        "accuracy": 0.6922574322116956,
+        "macro_f1": 0.6758901218442417,
+        "loss": 1.0206459296836217
+      }
+    },
+    {
+      "epoch": 5,
+      "train_metrics": {
+        "accuracy": 0.7453038222803006,
+        "macro_f1": 0.732542912287677,
+        "loss": 0.8113968390648912
+      },
+      "val_metrics": {
+        "accuracy": 0.702874877491016,
+        "macro_f1": 0.687967853511975,
+        "loss": 0.9892506655116986
+      }
+    },
+    {
+      "epoch": 6,
+      "train_metrics": {
+        "accuracy": 0.7601274093433519,
+        "macro_f1": 0.7489950388318493,
+        "loss": 0.7602928330679416
+      },
+      "val_metrics": {
+        "accuracy": 0.6934008493956223,
+        "macro_f1": 0.6804356630675535,
+        "loss": 1.027287047756766
+      }
+    },
+    {
+      "epoch": 7,
+      "train_metrics": {
+        "accuracy": 0.7744201241424371,
+        "macro_f1": 0.7640316993658285,
+        "loss": 0.711975722375628
+      },
+      "val_metrics": {
+        "accuracy": 0.6927474681476642,
+        "macro_f1": 0.6801132835659119,
+        "loss": 1.0451969416341684
+      }
+    },
+    {
+      "epoch": 8,
+      "train_metrics": {
+        "accuracy": 0.7867322770336491,
+        "macro_f1": 0.7766575485797124,
+        "loss": 0.6651167604355437
+      },
+      "val_metrics": {
+        "accuracy": 0.6958510290754656,
+        "macro_f1": 0.6836286669408621,
+        "loss": 1.0256452299496273
+      }
+    }
+  ],
+  "best_epoch": 5,
+  "best_macro_f1": 0.687967853511975,
+  "best_checkpoint_path": "D:\\261\\DL\\CO3133_Group05_Assignment\\checkpoints\\assignment3\\f2_smoke_verified_20261114_cross_attention\\best.pt",
+  "training_time": 22634.0189924,
+  "checkpoint_selection": "validation macro_f1 max, then validation loss min"
+}

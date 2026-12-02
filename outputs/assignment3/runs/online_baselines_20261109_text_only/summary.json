@@ -1,0 +1,19 @@
+{
+  "model": "text_only",
+  "scope": "full-data training; validation selection; test not evaluated",
+  "best_epoch": 16,
+  "validation": {
+    "accuracy": 0.6765762822606991,
+    "macro_f1": 0.6664258303553399,
+    "loss": 1.1322531159778546
+  },
+  "epochs_completed": 19,
+  "training_and_validation_seconds": 1096.908797799988,
+  "parameter_counts": {
+    "total_params": 66632216,
+    "trainable_params": 269336,
+    "non_trainable_params": 66362880
+  },
+  "checkpoint": "checkpoints\\assignment3\\online_baselines_20261109_text_only\\best.pt",
+  "peak_cuda_memory_allocated": 407250944
+}

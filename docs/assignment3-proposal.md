@@ -29,7 +29,7 @@ Expected challenges include short or ambiguous headlines, generic portraits,
 overlapping editorial categories such as Movies/Theater/Music and Health/Well,
 reused images, class imbalance and the limitations of a single news source.
 
-## 2. Dataset source, version and usage conditions
+## 2. Dataset source and version
 
 - **Dataset:** N24News, Wang et al., LREC 2022.
 - **Sources:** [Paper](https://aclanthology.org/2022.lrec-1.729.pdf) and [authors' repository](https://github.com/billywzh717/N24News).
@@ -38,7 +38,6 @@ reused images, class imbalance and the limitations of a single news source.
 - **Metadata SHA-256:** `47145500b7161cf90914c2dfc7e4d269931e06f74958d7b89d8a6d40f82b2ede`.
 - **Fields:** `section`, `headline`, `abstract`, `caption`, `image_url`, `article_url`, `image_id`. This metadata version contains neither article bodies nor predefined splits.
 - **Annotations:** One editorial topic label (`section`) per article. No original bounding boxes, region-word alignments or pair-quality labels are available.
-- **License:** A dataset license has not been established from the reviewed source materials. The paper's license is not treated as a dataset license; MIT or CC-BY is not assumed. Usage conditions remain an open data-provenance item.
 
 Images are retrieved from the public asset paths referenced in the metadata,
 with query-only rendering parameters removed. The original query-rendered URLs
@@ -215,7 +214,6 @@ remain the primary method; cache work does not block the model experiments.
 
 ## 8. Remaining data checks
 
-- Confirm dataset usage conditions without assuming an unverified license.
 - Review the sampled image/headline pairs and record reviewer observations.
 - Document the original-asset image-source variant and custom group-aware split.
 - Retain the limitations concerning semantic pair quality, editorial labels and incomplete event IDs.

@@ -1,0 +1,21 @@
+{
+  "state": "complete",
+  "finished_at": "2026-11-09T17:47:51+07:00",
+  "model": "image_only",
+  "scope": "full-data training; validation selection; test not evaluated",
+  "best_epoch": 5,
+  "validation": {
+    "accuracy": 0.3832081019274747,
+    "macro_f1": 0.35524558872172324,
+    "loss": 2.121424243521044
+  },
+  "epochs_completed": 8,
+  "training_and_validation_seconds": 6251.024783700006,
+  "parameter_counts": {
+    "total_params": 11380312,
+    "trainable_params": 203800,
+    "non_trainable_params": 11176512
+  },
+  "checkpoint": "checkpoints\\assignment3\\online_baselines_20261109_image_only\\best.pt",
+  "peak_cuda_memory_allocated": 339923968
+}

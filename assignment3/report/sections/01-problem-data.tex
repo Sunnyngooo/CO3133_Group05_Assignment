@@ -1,0 +1,97 @@
+\section{Problem and Data Description}
+
+\subsection{Problem formulation}
+
+Given an RGB article image $x^{(v)}$ and a headline $x^{(t)}$, the classifier
+predicts one of $K=24$ editorial labels. Each example has one target
+$y\in\{1,\ldots,K\}$. The targets are publisher-assigned sections. Categories
+such as Style and Fashion may overlap in ordinary usage, yet the dataset labels
+them separately. The distinction matters when interpreting confusion matrices
+and deciding whether a model error reflects ambiguous evidence.
+
+The experiments ask three questions. How much predictive information is
+available from each input? Does a simple fusion baseline improve over the
+stronger unimodal model? Does conditioning headline tokens on image regions
+improve over the simpler fusion baseline under the same training recipe? The
+task uses headline and image pairs available at prediction time. Article body,
+caption, publication section, source identifiers, and URL strings are
+excluded from model inputs.
+
+\subsection{Dataset source and local snapshot}
+
+N24News is a multimodal news classification dataset derived from
+\emph{The New York Times}. Its source paper introduces 24 categories and
+studies the effect of using images with different textual inputs
+\cite{wang2022}. This project uses a local snapshot of the release metadata
+and downloads the original image variant specified by each record. Because
+image selection and split construction affect scores, the experiments are
+reported against the project's own split.
+
+The snapshot contains 61,218 usable pairs, with 681 to 3,000 examples per
+class. Each retained record has a valid identifier, headline, section, and
+image. Image files occupy approximately 6.36 GB in total. Of the metadata
+records, 303 have no caption. Captions are optional for this input definition,
+so those examples remain eligible. The class distribution is unequal, which
+motivates macro-F1 as the primary metric.
+
+\widefigure{class-distribution.png}
+{Article counts by section before and after image verification. All records
+passed the local preparation checks.}
+{fig:class-distribution}
+
+\subsection{Duplicate-aware split}
+
+The preprocessing pipeline links records when they share normalized headline
+text, a canonical image URL, or an exact image identity. A perceptual check
+also links close image copies. Candidate near-duplicates must have a
+difference hash distance of at most 1, thumbnail RMSE of at most 5, and aspect
+ratio difference of at most 0.05. The near-duplicate check excludes flat
+images. Each connected component is assigned as one group to a split.
+Seed 44 fixes the split and the allocation aims to preserve section proportions.
+
+The audit found 58,727 groups, including 788 with multiple records. A total
+of 3,120 near-duplicate links contributed to grouping. The largest group
+contains 410 records. Among the multi-record groups, 78 span more than one
+section and include 189 articles. Their original labels are retained. Shared
+media can appear in separately categorized articles, and a split that ignores
+those links could place closely related examples in training and evaluation.
+Conversely, conservative matching can miss reframed or cropped images and
+semantically equivalent headlines. This protocol addresses detected duplicate
+overlap and does not establish story-level or time-based independence.
+
+\begin{table}[htbp]
+\centering
+\caption{Fixed grouped split used for the four model comparisons.}
+\label{tab:split}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Split & Examples & Share & Use \\
+\midrule
+Train & 48,976 & 80.00\% & Parameter updates \\
+Validation & 6,122 & 10.00\% & Checkpoint selection and model comparison \\
+Test & 6,120 & 10.00\% & Held-out evaluation after model selection \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exploratory analysis}
+
+The median headline length is nine words and the 95th percentile is 13.
+Average headline lengths are 8.79, 8.83, and 8.81 words on the training,
+validation, and test splits. The short headline offers concentrated topic
+evidence while leaving room for ambiguity. For instance, named people or
+locations can signal the subject directly, while figurative headlines may
+need additional context. Image content ranges from a representative scene
+to an illustration or generic editorial photograph.
+
+An exploratory AI-assisted review of 120 pairs covered all 24 labels on an
+earlier metadata-rendered image variant. It categorized 81 pairs as clearly
+related, 37 as contextually related, and 2 as uncertain. This sample
+motivates testing multimodal fusion. Its small size, earlier image variant,
+and descriptive judgments limit what it establishes about the final split.
+
+\widefigure{input-and-split.png}
+{Assignment 3 data audit for the project split and input distributions.}
+{fig:input-audit}
+
+\FloatBarrier

@@ -32,3 +32,17 @@
 ## **AI Usage Disclosure**
 
 Please refer to the [AI Usage Disclosure](ai_usage.md) for more details
+
+
+### Assignment 3 final deliverables
+
+- [Final report](assets/assignment3/m3/G-05_A3_Report.pdf)
+- [Presentation slides](https://www.canva.com/design/DAHbz3LjCHw/xpa4HlshX2OP7se1GdDFuA/edit)
+- [YouTube presentation](https://www.youtube.com/watch?v=K04gHUjBox8)
+- [Source code and checkpoint reconstruction](https://github.com/Sunnyngooo/CO3133_Group05_Assignment/tree/main/assignment3)
+- [Assignment 3 AI disclosure](assignment3.md#ai-usage-disclosure-assignment-3)
+
+Nguyễn Hữu Minh Khôi used OpenAI Codex for Assignment 3 implementation,
+analysis, report and presentation preparation, and is responsible for final
+verification. The [A3 disclosure](assignment3.md#ai-usage-disclosure-assignment-3)
+records the scope, prompts and evidence used for review.

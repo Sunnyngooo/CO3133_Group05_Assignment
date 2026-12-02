@@ -1,0 +1,93 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=25mm,headheight=27pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+  BoldFont=lmroman10-bold.otf,
+  ItalicFont=lmroman10-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf
+]
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs,tabularx,array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{caption,placeins,fancyhdr,xcolor,float}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Assignment 3 Report: Multimodal News Topic Classification},pdfauthor={Group G-05}}
+\definecolor{inkblue}{HTML}{164D77}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Ho Chi Minh City University of Technology\\
+  Faculty of Computer Science and Engineering}
+\fancyfoot[L]{\small CO3133 -- Assignment 3}
+\fancyfoot[R]{\small Page \thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\runid}[1]{\nolinkurl{#1}}
+\newcommand{\widefigure}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{#1}
+    \caption{#2}\label{#3}
+  \end{figure}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \vspace*{15mm}
+  {\large VIETNAM NATIONAL UNIVERSITY HO CHI MINH CITY\\
+  HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY\\
+  FACULTY OF COMPUTER SCIENCE AND ENGINEERING\par}
+  \vspace{8mm}
+  \includegraphics[width=39mm]{hcmut-logo.png}\par
+  \vspace{8mm}
+  {\Large\bfseries CO3133 -- Deep Learning and Its Applications\par}
+  \vspace{9mm}
+  \rule{0.83\textwidth}{0.5pt}\par
+  \vspace{8mm}
+  {\Huge\bfseries Assignment 3 Report\par}
+  \vspace{5mm}
+  {\Large Multimodal News Topic Classification\\ with Images and Headlines\par}
+  \vspace{5mm}
+  {\large Group G-05\par}
+  \vspace{7mm}
+  \rule{0.83\textwidth}{0.5pt}\par
+  \vspace{10mm}
+  {\large\renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{@{}lll@{}}
+    Instructor & Lê Thành Sách & \\
+    Students & Đàm Hoài An & 2352002 \\
+             & Nguyễn Hữu Minh Khôi & 2352614 \\
+             & Ngô Diễm Quyên & 2353031
+  \end{tabular}\par}
+  \vfill
+  {\small Semester 261 \quad | \quad Final report\par}
+  \vspace{4mm}
+  {\large HO CHI MINH CITY, DECEMBER 2026\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\input{sections/00-summary}
+\input{sections/01-problem-data}
+\clearpage
+\input{sections/02-methodology}
+\clearpage
+\input{sections/03-results}
+\clearpage
+\input{sections/04-reproducibility}
+\clearpage
+\input{sections/references}
+\clearpage
+\input{sections/ai-disclosure}
+\end{document}

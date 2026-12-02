@@ -1,0 +1,314 @@
+\section{Implementation Results}
+
+\subsection{Run evidence and model selection}
+
+All four runs used the same grouped split. F1 reached its best score at
+epoch 7 and recorded 10 completed epochs. F2 ran eight epochs on the full training manifest.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Saved validation runs and checkpoint selection.}
+\label{tab:runs}
+\begin{tabularx}{\linewidth}{@{}lYrr@{}}
+\toprule
+Model & Saved run identifier & Best epoch & Last epoch \\
+\midrule
+U1 & \runid{online_baselines_20261109_image_only} & 5 & 8 \\
+U2 & \runid{online_baselines_20261109_text_only} & 16 & 19 \\
+F1 & \runid{concat_seed44_20261117_193815} & 7 & 10 \\
+F2 & \runid{f2_smoke_verified_20261114_cross_attention} & 5 & 8 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Validation and held-out test results}
+
+Validation scores come from the checkpoints selected on the same 6,122
+validation examples. The four selected checkpoints were then evaluated on
+all 6,120 held-out test articles. Table~\ref{tab:main-results} groups both
+sets of results by model. Figure~\ref{fig:comparison} visualizes the
+validation results.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Accuracy, macro-F1, and loss for the selected checkpoints.
+Bold marks the best score in each column.}
+\label{tab:main-results}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Validation (6,122)} & \multicolumn{3}{c}{Test (6,120)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & Accuracy & Macro-F1 & Loss & Accuracy & Macro-F1 & Loss \\
+\midrule
+U1 & 38.32\% & 35.52\% & 2.1214 & 37.63\% & 34.19\% & 2.1301 \\
+U2 & 67.66\% & 66.64\% & 1.1323 & 65.70\% & 64.08\% & 1.1615 \\
+F1 & \textbf{71.43\%} & \textbf{70.12\%} & \textbf{0.9699}
+   & \textbf{69.77\%} & \textbf{67.51\%} & \textbf{1.0104} \\
+F2 & 70.29\% & 68.80\% & 0.9893 & 68.42\% & 65.83\% & 1.0533 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{Validation.} U2 exceeds U1 by 31.12 percentage points in macro-F1.
+Named entities and topical terms in headlines may identify sections more
+directly than photographs used in several editorial contexts. F1 exceeds
+U2 by 3.77 points in accuracy and 3.48 in macro-F1. F2 improves on U2 by
+2.15 points in macro-F1, computed from unrounded scores.
+
+\textbf{Held-out test.} All models retain their validation rank ordering.
+F1 improves on U2 by 4.07 points in accuracy and 3.43 in macro-F1.
+F2 improves on U2 by 1.76 points in macro-F1 and trails F1 by 1.67 points.
+F1's test macro-F1 is 2.61 points lower than its validation score.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{comparison.png}
+\caption{Best-checkpoint validation accuracy and macro-F1 for all four models.}
+\label{fig:comparison}
+\end{figure}
+
+\clearpage
+\subsection{Learning curves and early stopping}
+
+U1 and U2 reach their best validation macro-F1 at epochs 5 and 16.
+F1 peaks at epoch 7. Its next three
+scores were 69.32\%, 69.49\%, and 69.63\%. In F2, training accuracy
+rises from 74.53\% to 78.67\% between epochs 5 and 8 while validation
+accuracy falls from 70.29\% to 69.59\% and validation loss rises from
+0.989 to 1.026. The trend is consistent with a widening generalization
+gap. The saved epoch-5 checkpoint preserves the best validation result.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth]{u1-curves.png}
+\caption{U1 image-only learning curves. Selected checkpoint: epoch 5.}
+\label{fig:curve-u1}
+\includegraphics[width=0.90\linewidth]{u2-curves.png}
+\caption{U2 headline-only learning curves. Selected checkpoint: epoch 16.}
+\label{fig:curve-u2}
+\includegraphics[width=0.90\linewidth]{f1-curves.png}
+\caption{F1 learning curves. Selected checkpoint: epoch 7.}
+\label{fig:curve-f1}
+\includegraphics[width=0.90\linewidth]{f2-curves.png}
+\caption{F2 learning curves. Validation macro-F1 peaks at epoch 5.}
+\label{fig:curve-f2}
+\end{figure}
+
+\clearpage
+\subsection{Fusion ablation}
+
+F1 is the remove-attention control for F2. Both use the same encoder
+weights, split, seed, batch size, training recipe, pooling and
+classification head. F2 adds 263,168 trainable parameters, a 56.4\%
+increase over F1. Table~\ref{tab:ablation} shows the effect on the
+two evaluation splits.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Cross-attention ablation. Differences are in percentage points and use
+unrounded F2 and F1 scores.}
+\label{tab:ablation}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Metric & F1 & F2 & Difference \\
+\midrule
+Validation accuracy & 71.43\% & 70.29\% & $-1.14$ \\
+Validation macro-F1 & 70.12\% & 68.80\% & $-1.32$ \\
+Test accuracy & 69.77\% & 68.42\% & $-1.36$ \\
+Test macro-F1 & 67.51\% & 65.83\% & $-1.67$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cross-attention can use local image regions, but a broad scene or
+illustration may relate only indirectly to the headline. Frozen region
+features, additional parameters, and a single training seed limit
+attribution of the lower score. The runs also have different source
+snapshots.
+
+\subsection{Per-class scores and confusions}
+
+F2 improves validation F1 for Education (68.79\% to 70.73\%) and Well
+(46.94\% to 48.65\%) relative to F1. It lowers scores for Style (35.67\%
+to 25.74\%) and Economy (67.53\% to 59.77\%). Well has only 68 validation
+examples, so individual predictions can affect its score substantially.
+Table~\ref{tab:per-class} and Figure~\ref{fig:per-class} contain all classes.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Selected validation confusions. The totals are the number of
+examples with the indicated true label.}
+\label{tab:selected-confusions}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+True label & Predicted label & Total & F1 errors & F2 errors \\
+\midrule
+Style & Fashion & 268 & 40 & 69 \\
+Fashion & Style & 300 & 52 & 26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+F2 also assigns 29 of 176 Economy examples to Global Business and 32 of
+300 Books examples to Opinion. These sections can share vocabulary and
+image motifs. See Figures~\ref{fig:confusion-f1} and~\ref{fig:confusion-f2}
+for the full row-normalized validation matrices.
+
+\clearpage
+\input{sections/per-class-table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.83\linewidth]{per-class-comparison.png}
+\caption{Per-class validation F1 across all four models.}
+\label{fig:per-class}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{f1-confusion.png}
+\caption{F1 validation confusion matrix, normalized by true-class support.}
+\label{fig:confusion-f1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{f2-confusion.png}
+\caption{F2 validation confusion matrix, normalized by true-class support.}
+\label{fig:confusion-f2}
+\end{figure}
+
+\clearpage
+\subsection{Prediction disagreements and qualitative examples}
+\label{sec:qualitative}
+
+F2 correctly predicts 628 examples missed by U2. It also misses 467
+examples that U2 classifies correctly. The net gain of 161 correct
+predictions over U2 corresponds to 2.63 percentage points of validation
+accuracy. F2 corrects 2,221 examples missed by U1 and misses 686 items that
+at least one unimodal baseline gets right. The latter categories overlap
+with the comparisons against U2. All three models agree with the correct
+label for 1,748 cases and all three miss 1,133 cases.
+
+Table~\ref{tab:cases} gives three cases cross-checked against saved
+predictions and the corresponding local images. They illustrate examples
+of complementarity, ambiguity, and disagreement. The visual observations
+give possible explanations for the outputs. Determining the features
+that drove a particular prediction would require a separate intervention
+or attribution analysis.
+
+\begin{table}[H]
+\small
+\centering
+\caption{Selected validation cases. Case IDs in the appendix identify the
+underlying manifest records.}
+\label{tab:cases}
+\begin{tabularx}{\linewidth}{@{}Ylllll@{}}
+\toprule
+Case & Truth & U1 & U2 & F1 & F2 \\
+\midrule
+White-plaster staircase & Art \& Design & Art \& Design & Dance & Art \& Design & Art \& Design \\
+Kobe Bryant memorial & Sports & Theater & Sports & Music & Music \\
+Chicago teachers' strike & Education & Opinion & Economy & Education & Economy \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{White-plaster staircase.} The figurative headline offers few
+words that directly name an artistic medium or setting. The image shows
+a pale sculptural staircase in a gallery-like space. Both fusion models
+reach the Art \& Design label, which the image-only model also identifies.
+
+\textbf{Kobe Bryant memorial.} The headline names the athlete, a strong
+Sports cue. The image shows a crowd outside the illuminated Staples Center.
+An arena and crowd can occur in many types of coverage, including music and
+theater. Sports apparel also appears in the image, so the visual evidence
+contains several possible cues. Both fusion models predict Music in this
+case, while U2 predicts Sports.
+
+\textbf{Chicago teachers' strike.} The headline mentions teachers alongside
+a mayor, a union, and a strike. The photograph shows a large crowd with
+signs. The paired record could be read through education, labor, or politics.
+U2 and F2 assign Economy, and U1 assigns Opinion. F1 assigns the target
+Education label. This case shows that a failure shared by F2 and the two
+unimodal models can still be resolved by a different fusion design.
+
+\clearpage
+\subsection{Computational efficiency}
+
+\textbf{Training cost.}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Parameter counts and measured training cost. Time covers logged
+training and validation. Peak CUDA allocation refers to the run or segment
+shown and excludes memory outside PyTorch's allocated tensor measurement.}
+\label{tab:efficiency}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Model & Total params. & Trainable params. & Peak (MiB) & Logged time \\
+\midrule
+U1 & 11,380,312 & 203,800 & 324.18 & 104.18 min \\
+U2 & 66,632,216 & 269,336 & 388.38 & 18.28 min \\
+F1 & 78,006,104 & 466,712 & 882.92 & 132.12 min \\
+F2 & 78,269,272 & 729,880 & 587.35 & 377.23 min \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+F1's total adds the logged training and validation times. Logged time includes
+data loading and validation, and runs had different epoch counts and runtime
+conditions.
+
+\textbf{Inference cost.} On one RTX 4060 Laptop GPU (PyTorch 2.6.0+cu126), each
+checkpoint ran for eight warm-up batches and 30 measured validation
+batches of 32. Forward-only timing uses prepared device inputs.
+End-to-end timing includes loading, preprocessing, transfers, forward
+execution, and returning predicted labels. Both use synchronized
+wall time and exclude model initialization.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Inference benchmark on 30 full validation batches of 32. Latencies
+are milliseconds per batch. Throughput counts end-to-end samples per second.}
+\label{tab:latency}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Forward only} & \multicolumn{2}{c}{End to end} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & Median & p95 & Median & p95 & Samples/s \\
+\midrule
+U1 & 57.0 & 67.8 & 430.0 & 498.1 & 72.5 \\
+U2 & 29.4 & 30.8 & 32.2 & 33.7 & 996.5 \\
+F1 & 69.5 & 85.2 & 450.7 & 490.8 & 70.8 \\
+F2 & 69.3 & 78.6 & 450.3 & 475.4 & 71.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+F1 and F2 both take about 450 ms per batch end to end and 69 ms for
+forward execution. The loading and preprocessing of image batches may
+account for much of the remaining time. The benchmark aggregates
+those costs. U2 has a 32.2 ms end-to-end median and lower test macro-F1
+than either fusion model.
+
+\subsection{Limitations and conclusion}
+
+The study covers one English-language publisher, one grouped split,
+and one training seed, with frozen pretrained encoders. Editorial
+labels can overlap, and the duplicate audit leaves residual event
+overlap possible. Repeated seeds and a chronological split would test
+the stability of the model ranking.
+
+F1 led at 70.12\% validation and 67.51\% held-out test macro-F1.
+Adding images to the headline was beneficial in this setup. F2 had
+similar median latency to F1 and lower aggregate scores.
+
+\FloatBarrier

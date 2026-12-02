@@ -1,0 +1,8 @@
+# Install with --extra-index-url https://download.pytorch.org/whl/cu126
+# Preserve the original preparation package versions.
+-r requirements-data.txt
+torch==2.6.0+cu126
+torchvision==0.21.0+cu126
+transformers==4.57.1
+scikit-learn==1.7.2
+scipy==1.16.3

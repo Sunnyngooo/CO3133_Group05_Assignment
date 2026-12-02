@@ -1,0 +1,19 @@
+{
+  "model": "cross_attention",
+  "scope": "full-data training; validation selection; test not evaluated",
+  "best_epoch": 5,
+  "validation": {
+    "accuracy": 0.702874877491016,
+    "macro_f1": 0.687967853511975,
+    "loss": 0.9892506655116986
+  },
+  "epochs_completed": 8,
+  "training_and_validation_seconds": 22634.0189924,
+  "parameter_counts": {
+    "total_params": 78269272,
+    "trainable_params": 729880,
+    "non_trainable_params": 77539392
+  },
+  "checkpoint": "checkpoints\\assignment3\\f2_smoke_verified_20261114_cross_attention\\best.pt",
+  "peak_cuda_memory_allocated": 615879680
+}

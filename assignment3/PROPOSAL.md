@@ -29,7 +29,7 @@ Expected challenges include short or ambiguous headlines, generic portraits,
 overlapping editorial categories such as Movies/Theater/Music and Health/Well,
 reused images, class imbalance and the limitations of a single news source.
 
-## 2. Dataset source, version and usage conditions
+## 2. Dataset source and version
 
 - **Dataset:** N24News, Wang et al., LREC 2022.
 - **Sources:** [Paper](https://aclanthology.org/2022.lrec-1.729.pdf) and [authors' repository](https://github.com/billywzh717/N24News).
@@ -38,7 +38,6 @@ reused images, class imbalance and the limitations of a single news source.
 - **Metadata SHA-256:** `47145500b7161cf90914c2dfc7e4d269931e06f74958d7b89d8a6d40f82b2ede`.
 - **Fields:** `section`, `headline`, `abstract`, `caption`, `image_url`, `article_url`, `image_id`. This metadata version contains neither article bodies nor predefined splits.
 - **Annotations:** One editorial topic label (`section`) per article. No original bounding boxes, region-word alignments or pair-quality labels are available.
-- **License:** A dataset license has not been established from the reviewed source materials. The paper's license is not treated as a dataset license; MIT or CC-BY is not assumed. Usage conditions remain an open data-provenance item.
 
 Images are retrieved from the public asset paths referenced in the metadata,
 with query-only rendering parameters removed. The original query-rendered URLs
@@ -98,13 +97,13 @@ all 61,218 pairs.
 
 Evidence:
 
-- [Metadata audit](https://github.com/Sunnyngooo/CO3133_Group05_Assignment/blob/61ffbf792922c6afa56ef2de2cd40a22ca0bdff3/outputs/assignment3/metadata_audit.json)
-- [Pilot pair review](https://github.com/Sunnyngooo/CO3133_Group05_Assignment/blob/61ffbf792922c6afa56ef2de2cd40a22ca0bdff3/outputs/assignment3/pilot_seed44/pair_review.csv)
-- [Pilot review summary](https://github.com/Sunnyngooo/CO3133_Group05_Assignment/blob/61ffbf792922c6afa56ef2de2cd40a22ca0bdff3/outputs/assignment3/pilot_seed44/pair_review_summary.json)
-- [Full-data EDA](https://github.com/Sunnyngooo/CO3133_Group05_Assignment/blob/61ffbf792922c6afa56ef2de2cd40a22ca0bdff3/outputs/assignment3/full_seed44_original/EDA.md)
-- [Full-data summary](https://github.com/Sunnyngooo/CO3133_Group05_Assignment/blob/61ffbf792922c6afa56ef2de2cd40a22ca0bdff3/outputs/assignment3/full_seed44_original/eda_summary.json)
-- [Independent preparation verification](https://github.com/Sunnyngooo/CO3133_Group05_Assignment/blob/61ffbf792922c6afa56ef2de2cd40a22ca0bdff3/outputs/assignment3/full_seed44_original/preparation_verification.json)
-- [Manual pair-review form](https://github.com/Sunnyngooo/CO3133_Group05_Assignment/blob/61ffbf792922c6afa56ef2de2cd40a22ca0bdff3/outputs/assignment3/full_seed44_original/pair_review.csv)
+- [Metadata audit](../outputs/assignment3/metadata_audit.json)
+- [Pilot pair review](../outputs/assignment3/pilot_seed44/pair_review.csv)
+- [Pilot review summary](../outputs/assignment3/pilot_seed44/pair_review_summary.json)
+- [Full-data EDA](../outputs/assignment3/full_seed44_original/EDA.md)
+- [Full-data summary](../outputs/assignment3/full_seed44_original/eda_summary.json)
+- [Independent preparation verification](../outputs/assignment3/full_seed44_original/preparation_verification.json)
+- [Manual pair-review form](../outputs/assignment3/full_seed44_original/pair_review.csv)
 
 Main manifests and the label mapping are stored locally under
 `data/assignment3/processed/full_seed44_original/`. The earlier 12,000-record
@@ -215,7 +214,6 @@ remain the primary method; cache work does not block the model experiments.
 
 ## 8. Remaining data checks
 
-- Confirm dataset usage conditions without assuming an unverified license.
 - Review the sampled image/headline pairs and record reviewer observations.
 - Document the original-asset image-source variant and custom group-aware split.
 - Retain the limitations concerning semantic pair quality, editorial labels and incomplete event IDs.
@@ -227,7 +225,7 @@ remain the primary method; cache work does not block the model experiments.
 
 1. Z. Wang, X. Shan, X. Zhang, J. Yang. N24News: A New Dataset for Multimodal News Classification. LREC 2022, pp. 6768-6775. [Paper](https://aclanthology.org/2022.lrec-1.729/).
 2. [N24News authors' repository](https://github.com/billywzh717/N24News), revision stated above.
-3. [Course handbook v2](https://github.com/Sunnyngooo/CO3133_Group05_Assignment/blob/61ffbf792922c6afa56ef2de2cd40a22ca0bdff3/handbook-ene-v2.pdf), Sections 7.6, 27-31 and general project requirements.
+3. [Course handbook v2](../handbook-ene-v2.pdf), Sections 7.6, 27-31 and general project requirements.
 4. Multimodal lecture, `11-mm/mm.ENE.pdf`, fusion and cross-attention; local course material, not included in the repository.
 5. Practical fine-tuning lecture, `05-transformers/04-Practical-Finetuning-and-Efficiency.pdf`; local course material, not included in the repository.
 6. [ResNet-18 documentation](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html); [DistilBERT model card](https://huggingface.co/distilbert/distilbert-base-uncased).

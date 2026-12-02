@@ -1,0 +1,27 @@
+# F2: one text-to-image cross-attention layer; online frozen encoders.
+data_config: configs/assignment3.yaml
+experiment:
+  seed: 44
+  deterministic: true
+data:
+  batch_size: 32
+  num_workers: 0
+  pin_memory: true
+  max_length: 64
+model:
+  name: cross_attention
+  fusion_dim: 256
+  hidden_dim: 256
+  dropout: 0.1
+  image_encoder: resnet18
+  image_weights: IMAGENET1K_V1
+  text_encoder: distilbert/distilbert-base-uncased
+  text_revision: 12040accade4e8a0f71eabdb258fecc2e7e948be
+  attention_heads: 4
+cache_dir: data/assignment3/cache/huggingface
+training:
+  epochs: 20
+  patience: 3
+  lr: 0.0003
+  weight_decay: 0.01
+  optimizer: adamw

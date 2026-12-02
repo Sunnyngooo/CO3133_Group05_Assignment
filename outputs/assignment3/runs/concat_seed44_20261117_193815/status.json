@@ -1,0 +1,21 @@
+{
+  "state": "complete",
+  "finished_at": "2026-11-17T20:14:32+07:00",
+  "model": "concat",
+  "scope": "full-data training; validation selection; test not evaluated",
+  "best_epoch": 7,
+  "validation": {
+    "accuracy": 0.7143090493302843,
+    "macro_f1": 0.7011793698044876,
+    "loss": 0.9699422158434748
+  },
+  "epochs_completed": 10,
+  "training_and_validation_seconds": 2155.3525186000043,
+  "parameter_counts": {
+    "total_params": 78006104,
+    "trainable_params": 466712,
+    "non_trainable_params": 77539392
+  },
+  "checkpoint": "checkpoints\\assignment3\\concat_seed44_20261117_193815\\best.pt",
+  "peak_cuda_memory_allocated": 925804032
+}

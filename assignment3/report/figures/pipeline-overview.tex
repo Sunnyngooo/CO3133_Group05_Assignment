@@ -1,0 +1,31 @@
+\begin{tikzpicture}[
+    x=1mm,y=1mm,
+    stage/.style={draw=inkblue, rounded corners=2pt, fill=inkblue!5,
+        align=center, font=\small, inner sep=3pt, text width=44mm,
+        minimum height=14mm},
+    model/.style={stage,text width=139mm,minimum height=15mm,fill=inkblue!10},
+    output/.style={stage,text width=38mm,minimum height=9mm},
+    branch/.style={stage,text width=65mm,minimum height=24mm},
+    flow/.style={-Stealth,semithick,draw=inkblue}
+]
+\node[stage] (raw) at (-52,0) {\textbf{Raw paired data}\\RGB image, headline, label};
+\node[stage] (prep) at (0,0) {\textbf{Preprocessing}\\Resize and crop, tokenize};
+\node[stage] (loader) at (52,0) {\textbf{Data loader}\\Batched tensors and labels};
+\node[model] (model) at (0,-25) {\textbf{Model forward pass}\\
+  Frozen ResNet-18 and DistilBERT
+  \enspace$\rightarrow$\enspace Projections and pooling or fusion
+  \enspace$\rightarrow$\enspace MLP};
+\node[output] (logits) at (0,-44) {\textbf{24 class logits}};
+\node[branch] (training) at (-38,-69) {\textbf{Training}\\
+  Cross-entropy with ground-truth labels\\
+  AdamW updates trainable layers};
+\node[branch] (evaluation) at (38,-69) {\textbf{Prediction and evaluation}\\
+  Argmax converts logits to class labels\\
+  Accuracy and macro-F1 on each split};
+\draw[flow] (raw) -- (prep);
+\draw[flow] (prep) -- (loader);
+\draw[flow] (loader.south) -- (loader.south |- model.north);
+\draw[flow] (model) -- (logits);
+\draw[flow] (logits.south) -- ++(0,-5mm) -| (training.north);
+\draw[flow] (logits.south) -- ++(0,-5mm) -| (evaluation.north);
+\end{tikzpicture}

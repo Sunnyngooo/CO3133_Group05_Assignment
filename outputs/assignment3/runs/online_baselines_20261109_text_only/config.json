@@ -1,0 +1,79 @@
+{
+  "data_config": "configs/assignment3.yaml",
+  "experiment": {
+    "seed": 44,
+    "deterministic": true
+  },
+  "data": {
+    "batch_size": 32,
+    "num_workers": 0,
+    "pin_memory": true,
+    "max_length": 64
+  },
+  "model": {
+    "name": "text_only",
+    "fusion_dim": 256,
+    "hidden_dim": 256,
+    "dropout": 0.1,
+    "image_encoder": "resnet18",
+    "image_weights": "IMAGENET1K_V1",
+    "text_encoder": "distilbert/distilbert-base-uncased",
+    "text_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be"
+  },
+  "cache_dir": "data/assignment3/cache/huggingface",
+  "training": {
+    "epochs": 20,
+    "patience": 3,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "optimizer": "adamw"
+  },
+  "prepared_data": {
+    "assignment": 3,
+    "group_name": "G-05",
+    "dataset_name": "N24News",
+    "task": "image_text_classification",
+    "text_field": "headline",
+    "label_field": "section",
+    "image_id_field": "image_id",
+    "metadata_file": "data/assignment3/raw/nytimes_dataset.json",
+    "image_dir": "data/assignment3/raw/images_original",
+    "image_source_variant": "original_asset_without_query_rendering",
+    "prepared_run": "full_seed44_original",
+    "data_preparation_status": "prepared",
+    "selection_scope": "full_metadata",
+    "per_class_cap": 0,
+    "train_manifest": "data/assignment3/processed/full_seed44_original/train.jsonl",
+    "validation_manifest": "data/assignment3/processed/full_seed44_original/validation.jsonl",
+    "test_manifest": "data/assignment3/processed/full_seed44_original/test.jsonl",
+    "label_mapping": "data/assignment3/processed/full_seed44_original/label_mapping.json",
+    "dataset_source": "https://github.com/billywzh717/N24News",
+    "dataset_revision": "047a2bc3f4df0ea738b847a4ac3a6bd6aa2e4106",
+    "instructor_approval": "not_recorded",
+    "seed": 44,
+    "dataset_path": "data/assignment3",
+    "checkpoint_dir": "checkpoints/assignment3",
+    "device": "cpu"
+  },
+  "run_name": "online_baselines_20261109_text_only",
+  "provenance": {
+    "git_commit": "3c92e02fcbd555423fb15490edd36ff57a12d3e0",
+    "git_dirty": true,
+    "source_zip_sha256": "0b96e9d49ed23294caef896a660082560f4ab6933ac494a3ff3b7b53c943a912",
+    "manifest_sha256": {
+      "train": "449dddd0cccdf94236338e30cbfedaf114eca5479d44b32ee8886ffb45562984",
+      "validation": "4ca8d221936962d432745fba9ceec2500858ebe8eb3f4ff351aecffe21a12646",
+      "test": "ddc98c99bd1c49e743397d1e51d86d05f66548c08c7b761014a6814f7ec9c6af"
+    },
+    "label_mapping_sha256": "335c839193c40c541ca1989bd73a23ed79c9593542309ab83de02feed95f93ab",
+    "packages": {
+      "torch": "2.6.0+cu126",
+      "torchvision": "0.21.0+cu126",
+      "transformers": "4.57.1",
+      "numpy": "2.4.6",
+      "scikit-learn": "1.7.2"
+    },
+    "encoder_execution": "online; no feature cache read",
+    "approval_basis": "user requested proceeding under assumed proposal approval"
+  }
+}

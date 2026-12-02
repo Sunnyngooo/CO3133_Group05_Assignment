@@ -1,0 +1,20 @@
+{
+  "run_name": "concat_seed44_20261117_193815",
+  "epoch": 7,
+  "split": "validation",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch_version": "2.6.0+cu126",
+  "batch_size": 32,
+  "warmup_batches": 8,
+  "measured_batches": 30,
+  "model_forward_only": {
+    "median_batch_ms": 69.54000000018823,
+    "p95_batch_ms": 85.19780999988596,
+    "samples_per_second": 448.84228846172834
+  },
+  "end_to_end_predictions": {
+    "median_batch_ms": 450.7493999999497,
+    "p95_batch_ms": 490.8327749999898,
+    "samples_per_second": 70.82039757582889
+  }
+}

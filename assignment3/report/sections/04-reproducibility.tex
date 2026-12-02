@@ -1,0 +1,118 @@
+\clearpage
+\appendix
+\section{Reproducibility}
+
+\subsection{Data and environment}
+
+The metadata source is the \href{https://github.com/billywzh717/N24News}
+{N24News authors' repository}. The project retrieved metadata on 14 October
+2026. The pinned revision is
+\runid{047a2bc3f4df0ea738b847a4ac3a6bd6aa2e4106}.
+Image downloads use the original asset variant with query-based rendering
+parameters removed. The preparation audit verified zero excluded pairs and
+no cross-split intersection of sample IDs, group IDs, canonical URLs,
+exact image hashes, or normalized headlines.
+
+The manifests and the label mapping are located under
+\runid{data/assignment3/processed/full_seed44_original/}.
+The saved configurations for all four selected runs record identical
+SHA-256 hashes for these files. Table~\ref{tab:hashes} gives prefixes for
+cross-checking. The full digests are recorded in each run configuration
+and in the report export's \runid{sources.json}.
+
+\begin{table}[htbp]
+\centering
+\caption{Shared split fingerprints. Values are SHA-256 prefixes.}
+\label{tab:hashes}
+\begin{tabular}{@{}ll@{}}
+\toprule
+File & SHA-256 prefix \\
+\midrule
+\runid{train.jsonl} & \runid{449dddd0cccdf942} \\
+\runid{validation.jsonl} & \runid{4ca8d221936962d4} \\
+\runid{test.jsonl} & \runid{ddc98c99bd1c49e7} \\
+\runid{label_mapping.json} & \runid{335c839193c40c54} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The runs used Windows and an NVIDIA GeForce RTX 4060 Laptop GPU. The
+recorded software environment was Python 3.11.9, PyTorch 2.6.0+cu126,
+torchvision 0.21.0+cu126, Transformers 4.57.1, and scikit-learn 1.7.2.
+The image checkpoint is \runid{ResNet18_Weights.IMAGENET1K_V1}. The text
+checkpoint and tokenizer use \runid{distilbert/distilbert-base-uncased}
+at revision \runid{12040accade4e8a0f71eabdb258fecc2e7e948be}.
+The loader used zero worker processes. Run configurations record deterministic
+mode and seed 44. CUDA, data files, and library versions should be matched
+when reproducing the saved results.
+
+\subsection{Training entry points and evidence}
+
+Commands are run from the repository root in the Assignment 3 training
+environment. U1 and U2 share the baseline config. F1 uses the
+remove-attention config to match the F2 recipe. The corresponding run
+IDs are listed in Table~\ref{tab:runs}.
+
+\begin{quote}
+\small
+\raggedright
+\runid{python -m assignment3.scripts.run_training --config configs/assignment3-training.yaml --model image_only}\\[3pt]
+\runid{python -m assignment3.scripts.run_training --config configs/assignment3-training.yaml --model text_only}\\[3pt]
+\runid{python -m assignment3.scripts.run_training --config configs/assignment3-remove-attention.yaml --model concat}\\[3pt]
+\runid{python -m assignment3.scripts.run_training --config configs/assignment3-cross-attention.yaml --model cross_attention}
+\end{quote}
+
+For an exact description of a recorded run, use
+\runid{outputs/assignment3/runs/<run-id>/config.json}. The same directory
+contains \runid{summary.json}, \runid{history.json}, the best validation
+predictions, and \runid{source.zip}. The run configurations record a dirty
+working tree, which makes the source archives important for reproducing
+the code used to produce the scores. The selected checkpoint for each
+model is stored locally at \runid{checkpoints/assignment3/<run-id>/best.pt}.
+
+The figures and tables use the validated export under
+\runid{outputs/assignment3/reports/reviewed_20261117/}. To cross-check a
+value, start with \runid{comparison.csv}, follow the run pointer in
+\runid{sources.json}, and compare the best epoch and metrics with the run
+summary. Per-example values are in each exported run's \runid{predictions.csv}.
+The three validation example IDs reviewed in Section~\ref{sec:qualitative}
+are listed below. The examples are identified by their manifest records.
+
+\begin{itemize}
+  \item White-plaster staircase \runid{01e63327-a08c-59bc-846b-3b02c3ce029f}
+  \item Kobe Bryant memorial \runid{00158518-f0e5-51a3-8942-e101330fda38}
+  \item Chicago teachers' strike \runid{0005ddbf-8669-52c3-a0b3-9057df0d299d}
+\end{itemize}
+
+\subsection{Held-out evaluation and inference benchmark}
+
+After recording the four selected checkpoint IDs, the evaluation command
+can be run for each model by substituting its run ID below. It verifies
+the saved run and checkpoint epoch and writes
+\runid{evaluation_test.json} to the run folder. The test predictions and
+scores should be recorded separately from the checkpoint-selection results.
+
+\begin{quote}
+\small
+\raggedright
+\runid{python -m assignment3.scripts.evaluate --run-dir outputs/assignment3/runs/<run-id> --split test --device cuda}
+\end{quote}
+
+The inference command below records synchronized forward and end-to-end
+latency in \runid{inference_benchmark.json} beside the run's test result.
+It uses validation batches for timing and the same checkpoint used in
+the held-out comparison.
+
+\begin{quote}
+\small
+\raggedright
+\runid{python -m assignment3.scripts.benchmark_inference --run-dir outputs/assignment3/runs/<run-id> --warmup 8 --batches 30}
+\end{quote}
+
+The repository's \runid{assignment3/README.md} provides dataset retrieval,
+pretrained-weight download, training and checkpoint reconstruction steps.
+The public deliverables are available from the
+\href{https://sunnyngooo.github.io/CO3133_Group05_Assignment/assignment3/}{Assignment 3 page},
+with the
+\href{https://www.canva.com/design/DAHbz3LjCHw/xpa4HlshX2OP7se1GdDFuA/edit}{presentation slides}
+and \href{https://www.youtube.com/watch?v=K04gHUjBox8}{presentation video}.

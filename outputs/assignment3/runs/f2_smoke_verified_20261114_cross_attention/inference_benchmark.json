@@ -1,0 +1,20 @@
+{
+  "run_name": "f2_smoke_verified_20261114_cross_attention",
+  "epoch": 5,
+  "split": "validation",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch_version": "2.6.0+cu126",
+  "batch_size": 32,
+  "warmup_batches": 8,
+  "measured_batches": 30,
+  "model_forward_only": {
+    "median_batch_ms": 69.28370000002815,
+    "p95_batch_ms": 78.64439999992781,
+    "samples_per_second": 451.4177196691398
+  },
+  "end_to_end_predictions": {
+    "median_batch_ms": 450.31319999986863,
+    "p95_batch_ms": 475.36568999995546,
+    "samples_per_second": 71.17736194513269
+  }
+}

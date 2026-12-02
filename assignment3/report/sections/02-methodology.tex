@@ -1,0 +1,200 @@
+\section{Methodology}
+
+\subsection{Pipeline Overview}
+
+The pipeline starts from a manifest that aligns each article image with
+its English headline and editorial label. The loader transforms the
+active inputs and batches them with their labels. Unimodal models use
+one encoder branch, and F1 and F2 use both branches. Every variant
+outputs one logit per editorial section.
+
+\begin{figure}[H]
+\centering
+\input{figures/pipeline-overview}
+\caption{Assignment 3 pipeline from paired data to optimization and
+held-out evaluation. The forward pass is shared by training and inference.}
+\label{fig:pipeline-overview}
+\end{figure}
+
+During training, cross-entropy and AdamW update the task-specific layers.
+For evaluation, argmax turns the logits into a class prediction. Validation
+macro-F1 selects the checkpoint, and the selected checkpoint is then
+evaluated on held-out test data.
+
+
+\subsection{Preprocessing and encoders}
+
+The data loader reads a manifest row and opens its local RGB image. The
+pretrained ResNet-18 weight transform resizes the shorter edge to 256 pixels,
+center-crops to $224\times224$, and standardizes channels with ImageNet
+statistics. The model uses torchvision's ResNet-18 weights
+\cite{he2016}. Its last spatial feature map, before global average pooling,
+has 512 channels on a $7\times7$ grid. Flattening the grid produces 49 image
+tokens with 512 features each.
+
+The uncased DistilBERT tokenizer maps each headline to subword IDs and a
+padding mask, truncating and padding to 64 token positions. The model uses
+the pretrained DistilBERT encoder at a fixed revision \cite{sanh2019}. Its
+final hidden state provides 64 text tokens with 768 features each. The mask
+excludes padding positions from the text encoder's self-attention and from
+headline pooling. With batch size $B=32$, the inputs have shapes
+$B\times3\times224\times224$ for images and $B\times64$ for each text tensor.
+A final batch may contain fewer examples.
+
+Both encoders run online in evaluation mode with frozen parameters. The
+trainable layers consume encoder features produced in each batch. This
+keeps representation learning from the pretrained models fixed while the
+task-specific projections, fusion, and classifier learn the article labels.
+
+\subsection{Unimodal baselines and concatenation fusion}
+
+The image branch projects each token from 512 to 256 dimensions and applies
+layer normalization. The 49 region vectors are averaged to produce $\bar v$.
+The headline branch projects each token from 768 to 256 dimensions and
+applies layer normalization. It computes a masked mean,
+\[
+  \bar t = \frac{\sum_{i=1}^{64} m_i\,t_i}{\max(1,\sum_{i=1}^{64} m_i)},
+\]
+where $m_i$ indicates a valid text position. This keeps padding from
+diluting representations of short headlines.
+
+U1 passes $\bar v$ to its classifier, and U2 passes $\bar t$. Each unimodal
+classifier uses a $256\to256\to24$ multilayer perceptron with ReLU and dropout
+between its linear layers. F1 concatenates the 256-dimensional pooled text
+and image features. Its $512\to256\to24$ classifier learns how to use the
+two summaries together.
+
+\subsection{Cross-attention fusion}
+
+F2 tests whether headline tokens can retrieve useful evidence from
+individual image regions before the two modalities are pooled. Projected
+headline tokens form the queries. The projected image tokens form the keys
+and values. Four attention heads each operate on 64 dimensions. For head
+$h$, with its own query, key, and value projections, the update is
+\[
+  A_h = \mathrm{softmax}\!\left(\frac{Q_h K_h^{\mathsf T}}{\sqrt{64}}\right)V_h .
+\]
+F2 concatenates the attention outputs, applies the attention output
+projection, and adds the result to the original projected text tokens
+before layer normalization. The updated headline uses the same masked
+mean. The pooled image branch is retained and concatenated with the
+updated headline before the same-sized classification head. This is
+one text-to-image attention layer with a residual route, following the
+scaled dot-product formulation \cite{vaswani2017}.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  scale=0.81, transform shape,
+  node distance=7mm and 8mm,
+  box/.style={draw=inkblue,rounded corners=2pt,text width=43mm,minimum height=8mm,
+    align=center,inner sep=3pt,font=\small},
+  arrow/.style={-Stealth,semithick,draw=inkblue}]
+\node[box] (text) {Headline tokens};
+\node[box,right=of text] (image) {Image crop};
+\node[box,below=of text] (te) {Frozen DistilBERT\\$64 \times 768$};
+\node[box,below=of image] (ie) {Frozen ResNet-18\\$49 \times 512$};
+\node[box,below=of te] (tp) {Headline projection\\$64 \times 256$};
+\node[box,below=of ie] (ip) {Image projection\\$49 \times 256$};
+\node[box,below=of tp] (att) {Cross-attention (F2)\\optional text update};
+\node[box,below=of att] (tm) {Normalize and\\masked mean};
+\node[box,right=of tm] (im) {Normalize and\\spatial mean};
+\node[box,below=of tm,xshift=28mm] (cat) {Concatenate\\$512$ features};
+\node[box,below=of cat] (head) {MLP\\24 section logits};
+\draw[arrow] (text)--(te); \draw[arrow] (image)--(ie);
+\draw[arrow] (te)--(tp); \draw[arrow] (ie)--(ip);
+\draw[arrow] (tp)--(att); \draw[arrow] (ip.south west)--(att.east);
+\draw[arrow] (att)--(tm); \draw[arrow] (ip)--(im);
+\draw[arrow,dashed] (tp.west) -- ++(-6mm,0) |- (tm.west);
+\node[font=\scriptsize,anchor=east,text=inkblue]
+  at ([xshift=-6mm,yshift=-7mm]tp.west) {F1};
+\draw[arrow] (tm.south)--(cat.north west);
+\draw[arrow] (im.south)--(cat.north east);
+\draw[arrow] (cat)--(head);
+\end{tikzpicture}
+\caption{Fusion pathways. The dashed arrow is F1's direct headline path.
+F2 updates the headline with image regions before pooling. U1 and U2 use their
+respective pooled branch with a narrower classifier.}
+\label{fig:models}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Controlled model variants. Model width and optimizer settings
+are shared where applicable.}
+\label{tab:architectures}
+\begin{tabularx}{\linewidth}{@{}lY Y r@{}}
+\toprule
+Model & Encoder input & Feature combination & Head input \\
+\midrule
+U1 & RGB image & Mean of projected image regions & 256 \\
+U2 & Headline & Masked mean of projected text tokens & 256 \\
+F1 & Image and headline & Concatenate independently pooled features & 512 \\
+F2 & Image and headline & Update text by image attention, then pool and concatenate & 512 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\subsection{Training Setup and Evaluation Protocol}
+
+The classification heads emit logits for 24 classes. Training minimizes
+multiclass cross-entropy using AdamW on the trainable parameters
+\cite{loshchilov2019}. The runs use seed 44, batch size 32, a learning rate
+of $3\times10^{-4}$, weight decay 0.01, a 256-unit hidden layer, and dropout
+0.1. The schedule permits up to 20 epochs. Early stopping uses a patience
+of three epochs and saves the highest validation macro-F1 checkpoint,
+with lower validation loss breaking ties. The learning rate stays fixed,
+and the main runs use no automatic mixed precision. Training ran on an NVIDIA GeForce RTX 4060 Laptop
+GPU. Appendix~A records the software versions and run artifacts.
+
+We report accuracy, macro-F1, cross-entropy loss, and per-class results.
+Accuracy counts the fraction of correct predictions. Macro-F1 gives each
+section the same weight:
+\[
+  \mathrm{Macro\mbox{-}F1}=\frac{1}{24}\sum_{k=1}^{24}
+  \frac{2P_kR_k}{P_k+R_k},
+\]
+with F1 set to zero if the class has no true-positive predictions and the
+denominator is zero. The overall comparison, checkpoint decisions, and
+error analysis use the validation split. The four selected checkpoints
+were then evaluated once on the held-out test set.
+
+\subsection{Experimental Design}
+\label{sec:experimental-design}
+
+We compare the selected checkpoint of each model on the same 6,122
+validation articles and 6,120 held-out test articles. The four runs share
+the grouped split, training seed, modality-specific preprocessing,
+pretrained weights for each active encoder, and the training and
+checkpoint rules described above. Validation macro-F1 selects each
+checkpoint. We use test macro-F1 as the primary measure of held-out
+performance and report accuracy, per-class results, parameter count,
+and inference latency to describe trade-offs.
+
+\paragraph{E1: Contribution of the two modalities (U1, U2, F1).}
+We hypothesize that adding the image supplies complementary evidence
+beyond the stronger unimodal baseline. The active input changes from
+image only (U1) or headline only (U2) to both inputs combined by pooled
+concatenation (F1). Each active branch uses the same frozen encoder
+and projection width across configurations. F1's classifier has a
+wider input to accept the two pooled feature vectors. The hypothesis
+is supported on this split if F1 has higher test macro-F1 than both
+unimodal baselines. Accuracy and class-level errors show where the
+difference appears.
+
+\paragraph{E2: Remove-attention ablation (F1, F2).}
+We hypothesize that letting headline tokens attend to individual image
+regions improves on concatenation. F1 is the no-attention control.
+F2 adds the attention block before pooling. Both use both inputs and
+share the frozen encoders, projection widths, final pooling,
+concatenation, and MLP design. The hypothesis is supported on this
+split if F2 exceeds F1 in test macro-F1. We report the signed score
+difference, added trainable parameters, and measured runtime. Each model
+has one training seed, so the comparison describes the observed
+differences under this protocol.
+
+
+\FloatBarrier

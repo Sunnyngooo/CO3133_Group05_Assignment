@@ -46,7 +46,7 @@ Then prepare data:
 ```bash
 python assignment_1/train.py --config configs/assignment1.yaml --prepare-only
 python assignment_2/train.py --config configs/assignment2.yaml --prepare-only
-python assignment_3/train.py --config configs/assignment3.yaml --prepare-only
+python -m assignment3.scripts.prepare_data --run-name full_seed44_original
 ```
 
 ## Train
@@ -54,7 +54,7 @@ python assignment_3/train.py --config configs/assignment3.yaml --prepare-only
 ```bash
 python assignment_1/train.py --config configs/assignment1.yaml
 python assignment_2/train.py --config configs/assignment2.yaml
-python assignment_3/train.py --config configs/assignment3.yaml
+python -m assignment3.scripts.run_training --config configs/assignment3-training.yaml --model concat
 ```
 
 ## Evaluate
@@ -62,7 +62,7 @@ python assignment_3/train.py --config configs/assignment3.yaml
 ```bash
 python assignment_1/evaluate.py --config configs/assignment1.yaml
 python assignment_2/evaluate.py --config configs/assignment2.yaml
-python assignment_3/evaluate.py --config configs/assignment3.yaml
+python -m assignment3.scripts.evaluate --run-dir outputs/assignment3/runs/RUN_NAME --split test
 ```
 
 ## Reproducibility details
@@ -80,3 +80,14 @@ python assignment_3/evaluate.py --config configs/assignment3.yaml
 ## Additional documentation
 
 - [AI usage statement](./AI_USAGE.md)
+
+## Assignment 3 final submission
+
+Use the [A3 README](assignment3/README.md) for its Windows CUDA environment,
+dataset and pretrained-weight downloads, training, evaluation and checkpoint
+reconstruction instructions.
+
+- [Final report](docs/assets/assignment3/m3/G-05_A3_Report.pdf)
+- [Assignment 3 page](https://sunnyngooo.github.io/CO3133_Group05_Assignment/assignment3/)
+- [Slides](https://www.canva.com/design/DAHbz3LjCHw/xpa4HlshX2OP7se1GdDFuA/edit)
+- [YouTube presentation](https://www.youtube.com/watch?v=K04gHUjBox8)

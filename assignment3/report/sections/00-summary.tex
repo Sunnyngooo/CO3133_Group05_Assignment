@@ -1,0 +1,29 @@
+\section*{Executive Summary}
+\addcontentsline{toc}{section}{Executive Summary}
+
+This project classifies New York Times articles into 24 editorial sections from a
+headline and an accompanying image. We use 61,218 pairs from N24News and divide
+them into 48,976 training, 6,122 validation, and 6,120 test examples. The split
+keeps groups of detected duplicate headlines and images together. This reduces
+a source of leakage when the same story or photograph appears repeatedly.
+
+We compare four models built on frozen pretrained encoders. U1 uses a ResNet-18
+image encoder. U2 uses a DistilBERT headline encoder. F1 combines independently
+pooled image and headline features by concatenation. F2 adds cross-attention
+from headline tokens to image regions before pooling. All four models use the
+same split and training seed. The classifier, projection layers, and F2
+attention weights are learned on the training set.
+
+On the validation split, F1 led with 71.43\% accuracy and 70.12\% macro-F1. The
+headline-only U2 reached 66.64\% macro-F1 and image-only U1 reached 35.52\%.
+Adding the image to the headline through F1 improved macro-F1 by 3.48 percentage
+points over U2. F2 reached 68.80\% macro-F1, 1.32 points below the concatenation
+control. Examples and per-class results show where image evidence helped and
+where it changed otherwise correct headline predictions.
+
+On the held-out test set, F1 led with 69.77\% accuracy and 67.51\% macro-F1.
+It exceeded U2 by 3.43 percentage points and F2 by 1.67 percentage points
+in test macro-F1. Median end-to-end inference per batch of 32 was 450.7 ms
+for F1 and 450.3 ms for F2 in the RTX 4060 Laptop GPU benchmark.
+\href{https://sunnyngooo.github.io/CO3133_Group05_Assignment/assignment3/}
+{Assignment 3 project page.}

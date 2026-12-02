@@ -114,14 +114,16 @@ Under this setup, pooled concatenation gave the strongest validation result. Cro
 
 ## 8. Project Links
 
-- [Held-out results and inference benchmark CSV](assets/assignment3/evaluation/test_and_inference.csv)
-
-- [M1 Dataset Proposal](assignment3-proposal.md)
-- [M2 validation results CSV](assets/assignment3/m2/comparison.csv)
 - [Source code and reproduction instructions](https://github.com/Sunnyngooo/CO3133_Group05_Assignment/tree/main/assignment3)
 - [Final report PDF](assets/assignment3/m3/G-05_A3_Report.pdf)
-- [Presentation slides on Canva](https://www.canva.com/design/DAHbz3LjCHw/xpa4HlshX2OP7se1GdDFuA/edit)
 - [YouTube presentation](https://www.youtube.com/watch?v=K04gHUjBox8)
+
+### Additional Links
+
+- [Held-out results and inference benchmark CSV](assets/assignment3/evaluation/test_and_inference.csv)
+- [M1 Dataset Proposal](assignment3-proposal.md)
+- [M2 validation results CSV](assets/assignment3/m2/comparison.csv)
+- [Presentation slides on Canva](https://www.canva.com/design/DAHbz3LjCHw/xpa4HlshX2OP7se1GdDFuA/edit)
 - [Checkpoint reconstruction instructions](https://github.com/Sunnyngooo/CO3133_Group05_Assignment/blob/main/assignment3/README.md#checkpoint-reconstruction)
 - [Saved run evidence](https://github.com/Sunnyngooo/CO3133_Group05_Assignment/tree/main/outputs/assignment3/runs)
 - [N24News paper](https://aclanthology.org/2022.lrec-1.729/) and [authors' repository](https://github.com/billywzh717/N24News)
